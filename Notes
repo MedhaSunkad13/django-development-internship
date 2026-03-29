@@ -1,0 +1,122 @@
+<!-- To overcome stateless nature of HTTP, we can use sessions to store user data across multiple requests. We can also use cookies to store small pieces of data on the client side. In this example, we can store the student's name and email in the session after they submit the registration form, and then retrieve that data on the success page to display a personalized message. -->
+ <!-- What is Cookies and Sessions in Django? -->
+<!-- In Django, cookies and sessions are two mechanisms for storing data on the client side and server side, respectively. -->
+ <!-- Cookies always store data on the client side, while sessions store data on the server side. Cookies are small pieces of data that are sent from the server to the client's browser and stored there. They can be used to remember user preferences, login information, or any other data that needs to persist across multiple requests. Sessions, on the other hand, store data on the server and associate it with a unique session ID that is sent to the client's browser as a cookie. This allows you to store more complex data securely on the server without exposing it to the client. In Django, you can use the built-in session framework to manage sessions and cookies easily. -->
+<!-- response.set_cookies() - to set cookies in the response object. You can specify the cookie name, value, and other parameters such as expiration time, path, domain, etc. For example:
+response.set_cookie('username', 'john_doe', max_age=3600)  # Set a cookie that expires in 1 hour
+request.COOKIES.get('username') - to retrieve the value of a cookie from the request object. You can specify the cookie name to get its value. For example:
+username = request.COOKIES.get('username')  # Get the value of the 'username' cookie
+response.delete_cookie('username') - to delete a cookie from the response object. You can specify the cookie name to delete it. For example:
+response.delete_cookie('username')  # Delete the 'username' cookie -->
+
+<!-- Sessions is a time period during which browser and server can exchange information. It is used to store user-specific data across multiple requests. In Django, sessions are implemented using a middleware that allows you to store and retrieve data on a per-site-visitor basis. This is useful for keeping track of user preferences, login status, and other information that needs to persist across different pages of a website. -->
+
+<!-- <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{%block title%}Bank Management System{%endblock%}</title>
+  </head>
+  <body>
+    {% if messages %} {% for message in messages %}
+    <p style="color: red">{{ message }}</p>
+    {% endfor %} {% endif %}
+    <details>
+      <summary>Customer</summary>
+      <a href="{% url 'saveCustomer'%}">Register Customer</a> |
+      <a href="{% url 'getCustomers'%}">View Customer</a> |
+      <a href="{% url 'searchCustomer'%}">Search Customer</a>
+    </details>
+
+    <details>
+      <summary>Account</summary>
+      <a href="{% url 'saveAccount'%}">Create Account</a> |
+      <a href="{% url 'getAccount'%}">View Account</a> |
+      <a href="{% url 'searchAccount' %}">Search Account</a>
+    </details>
+
+    <details>
+      <summary>Transactions</summary>
+      <a href="{% url 'saveTransactions'%}">Make Transactions</a> |
+      <a href="{% url 'withdrawMoney' %}">Make Withdrawal</a>|
+      <a href="{% url 'getTransactions' %}">View Transactions</a> 
+    </details>
+
+    <details>
+      <summary>Loan</summary>
+      <a href="{%url 'applyLoan' %}">Loan</a> |
+      <a href="{% url 'getLoans' %}">View Loan</a> |
+      <a href="{%url 'searchLoanAccount' %}">Search Loan Account</a>
+    </details>
+
+    <details>
+      <summary>Loan Transactions</summary>
+      <a href="{% url 'repayLoan' %}">Loan Repayment</a> |
+      <a href="{%url 'getLoanTransactions' %}">Loan Transactions</a>
+    </details>
+
+    <hr />
+    <hr />
+    {%block content%} {%endblock%}
+  </body>
+</html> -->
+
+<!-- Close Account -->
+ <!-- <p>
+  Close your account:
+  <a href="{% url 'closeAccount' %}?query={{ query }}"> Close Account </a>
+</p> -->
+
+def borrow_book(request):
+    if request.method == "POST":
+        form = BorrowForm(request.POST)
+
+        if form.is_valid():
+            record = form.save()
+
+            book = record.book
+            book.isAvailable = False
+            book.save()
+            print(book.isAvailable)
+
+            return redirect("ReturnCode")
+    else:
+        form = BorrowForm()
+
+    return render(request, 'webapp/borrowForm.html', {"form": form})
+        
+from django.utils import timezone
+
+def ReturnCode(request):
+    if request.method == "POST":
+        form = ReturnForm(request.POST)
+
+        if form.is_valid():
+            record = form.cleaned_data['borrowcode']
+
+            # update return date
+            record.return_date = timezone.now()
+            record.save()
+
+            # make book available again
+            record.book.isAvailable = True
+            record.book.save()
+
+            return redirect("viewBorrowRecords")
+    else:
+        form = ReturnForm()
+
+    return render(request, 'webapp/returnForm.html', {"form": form})
+
+class ReturnForm(forms.Form):
+    borrowcode = forms.ModelChoiceField(
+        queryset=BorrowRecord.objects.filter(return_date__isnull=True),
+        empty_label="--Select Borrow Record--"
+    )
+
+#Changes to be made to upload image in the admin apnel
+1)Settings.py
+2)urls.py in webproject
+
+    

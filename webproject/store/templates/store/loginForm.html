@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login</title>
+</head>
+<body>
+
+    <h2>Customer Login</h2>
+
+    <form action="{% url 'login_view' %}" method="POST">
+        {% csrf_token %}
+
+        <table border="1" cellpadding="10">
+
+            <tr>
+                <td>Username:</td>
+                <td><input type="text" name="username" required autofocus></td>
+            </tr>
+
+            <tr>
+                <td>Password:</td>
+                <td><input type="password" name="password" required></td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <button type="submit">Login</button>
+                </td>
+            </tr>
+
+        </table>
+    </form>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <p>
+        Don't have an account? 
+        <a href="{% url 'register' %}">Register here</a>
+    </p>
+
+</body>
+</html>

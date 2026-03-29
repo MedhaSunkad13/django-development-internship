@@ -1,0 +1,195 @@
+t’s completely normal to feel confused about get() vs filter() vs select_related() — almost everyone learning Django ORM struggles with this at first. The good news is there’s actually a very simple mental rule that makes it clear.
+
+Let’s build that intuition step-by-step.
+
+1️⃣ First Question to Ask Yourself
+
+Whenever you query the database, ask:
+
+Do I expect ONE result or MANY results?
+
+This single question decides get vs filter.
+
+2️⃣ Use get() → When Exactly One Record Should Exist
+
+Use get() when you know there should be only one matching record.
+
+Example situations:
+
+Searching by primary key
+
+Searching by unique field
+
+Getting one account by account number
+
+Getting one customer by ID
+
+Meaning:
+
+"There must be exactly one record."
+
+If:
+
+0 records → error
+
+More than 1 record → error
+
+So get() is strict.
+
+Think:
+
+"Give me THAT exact record."
+
+3️⃣ Use filter() → When Many Records May Exist
+
+Use filter() when:
+
+You expect multiple records
+
+Or maybe none
+
+Or you are not sure
+
+Example situations:
+
+All customers in Dharwad
+
+All active accounts
+
+All transactions of an account
+
+Meaning:
+
+"Give me all matching records."
+
+No error if nothing found.
+
+Think:
+
+"Give me a list."
+
+4️⃣ Easy Memory Trick
+If result is ONE → get()
+If result is MANY → filter()
+
+That’s it.
+
+5️⃣ Now Where Does select_related() Fit?
+
+select_related() is not a replacement for get or filter.
+
+It is just a performance improvement tool.
+
+It tells Django:
+
+"Fetch related tables in one query."
+
+So:
+
+get() → decides number of records
+
+filter() → decides number of records
+
+select_related() → decides query efficiency
+
+6️⃣ Think Like This
+Step 1 — How many records?
+
+One → get()
+
+Many → filter()
+
+Step 2 — Do I need related data?
+
+Yes → add select_related()
+
+No → normal query
+
+7️⃣ Example Thinking Process
+Case 1
+
+Find account number 101
+
+You expect one.
+
+So:
+
+Use get()
+
+Case 2
+
+Show all accounts of customer Alice
+
+Alice may have many accounts.
+
+So:
+
+Use filter()
+
+Case 3
+
+Find account 101 and also show customer name
+
+One record + related table needed.
+
+So:
+
+Use select_related().get()
+
+Meaning:
+
+One record + join related table.
+
+8️⃣ Visual Rule
+
+Think like a flowchart:
+
+Need data?
+   ↓
+One record?
+   Yes → get()
+   No  → filter()
+   ↓
+Need related tables?
+   Yes → select_related()
+9️⃣ Real-Life Analogy
+
+Imagine a library:
+
+get()
+
+"Give me book ISBN 12345"
+
+One book.
+
+filter()
+
+"Give me all books by Shakespeare"
+
+Many books.
+
+select_related()
+
+"Give me book + author info in one step"
+
+Faster lookup.
+
+🔟 Why You're Confused (And It's Normal)
+
+Because:
+
+Tutorials mix them randomly
+
+No one explains the decision rule
+
+They look similar
+
+But remember this:
+
+get → single object
+filter → list of objects
+select_related → optimization
+
+Once this clicks, ORM becomes much easier.
+
+If you want, I can give you a 5-question practice test where you decide get or filter. That usually removes confusion completely.

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Registration</title>
+</head>
+
+<body>
+
+    {% if error %}
+        <p style="color:red;">{{ error }}</p>
+    {% endif %}
+
+    <h2>Create Your Account</h2>
+
+    <form action="{% url 'register' %}" method="POST">
+        {% csrf_token %}
+
+        <table border="1" cellpadding="10">
+            <tr>
+                <td><label for="username">Username:</label></td>
+                <td><input type="text" name="username" id="username" /></td>
+            </tr>
+
+            <tr>
+                <td><label for="password">Password:</label></td>
+                <td><input type="password" name="password" id="password" required /></td>
+            </tr>
+
+            <tr>
+                <td><label for="name">Full Name:</label></td>
+                <td><input type="text" name="name" id="name" required></td>
+            </tr>
+
+            <tr>
+                <td><label for="email">Email Id:</label></td>
+                <td><input type="email" name="email" id="email" required autofocus /></td>
+            </tr>
+
+            <tr>
+                <td><label for="phone">Phone:</label></td>
+                <td><input type="tel" name="phone" id="phone" /></td>
+            </tr>
+
+            <tr>
+                <td align="center" colspan="2">
+                    <button type="submit">Register</button>
+                </td>
+            </tr>
+        </table>
+
+    </form>
+    <p>
+        Already have an account? 
+        <a href="{% url 'login_view' %}">Login here</a>
+    </p>
+
+</body>
+
+</html>

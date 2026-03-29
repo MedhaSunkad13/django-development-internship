@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Customer Dashboard</title>
+</head>
+
+<body>
+
+    {% if customer %}
+    <h1>Welcome, {{ customer.name }}!</h1>
+
+    <p><strong>Username: </strong> {{ customer.user.username }}</p>
+    <p><strong>Name: </strong>{{ customer.name }}</p>
+    <p><strong>Email: </strong> {{ customer.email_id }}</p>
+    <p><strong>Phone: </strong> {{ customer.phone }}</p>
+    {% else %}
+    <p>No customer data found</p>
+    {% endif %}
+
+</body>
+
+</html>
